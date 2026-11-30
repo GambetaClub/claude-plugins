@@ -129,6 +129,7 @@ With a key set, your prompt goes to TypeSafe or Vercel, along with up to five ea
 ### Tests
 
 ```sh
+cd mods/model-router-slim
 claude plugin test .
 node eval/eval.ts
 ```
