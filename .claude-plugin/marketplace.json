@@ -1,6 +1,8 @@
 {
-  "name": "claude-mods",
-  "owner": { "name": "GambetaClub" },
+  "name": "gambeta-plugins",
+  "owner": {
+    "name": "GambetaClub"
+  },
   "metadata": {
     "description": "Claude Code mods: route the model per task, show context and rate-limit bars, keep the prompt cache warm."
   },
@@ -19,6 +21,11 @@
       "name": "cache-tax-slim",
       "source": "./mods/cache-tax-slim",
       "description": "Keeps the one-hour prompt cache warm, warns before a cold send, and shows a status band above the prompt."
+    },
+    {
+      "name": "lunch-warm",
+      "source": "./mods/lunch-warm",
+      "description": "Arms cache-tax's /keepwarm until midnight Amsterdam, once a day, for as long as the session is open."
     }
   ]
 }

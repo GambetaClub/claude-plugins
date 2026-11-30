@@ -15,16 +15,16 @@ You need Claude Code 2.1.287 or newer. On an older version, start it with `CLAUD
 At the prompt of a Claude Code session, one line per mod:
 
 ```
-/plugin install model-router-slim --marketplace GambetaClub/claude-mods
-/plugin install usage-mode --marketplace GambetaClub/claude-mods
-/plugin install cache-tax-slim --marketplace GambetaClub/claude-mods
+/plugin install model-router-slim --marketplace GambetaClub/claude-plugins
+/plugin install usage-mode --marketplace GambetaClub/claude-plugins
+/plugin install cache-tax-slim --marketplace GambetaClub/claude-plugins
 ```
 
 From a shell, all three at once:
 
 ```sh
 for m in model-router-slim usage-mode cache-tax-slim; do
-  claude plugin install $m --marketplace GambetaClub/claude-mods
+  claude plugin install $m --marketplace GambetaClub/claude-plugins
 done
 ```
 
@@ -33,11 +33,11 @@ The first install asks you to add the marketplace (`y`), then for a scope. After
 To run a mod straight from a clone, point Claude Code at its folder:
 
 ```sh
-git clone https://github.com/GambetaClub/claude-mods
-claude --plugin-dir ./claude-mods/mods/usage-mode
+git clone https://github.com/GambetaClub/claude-plugins
+claude --plugin-dir ./claude-plugins/mods/usage-mode
 ```
 
-`model-router-slim` is the repo root, so for it use `--plugin-dir ./claude-mods`.
+`model-router-slim` is the repo root, so for it use `--plugin-dir ./claude-plugins`.
 
 ## What you'll see
 
@@ -80,7 +80,7 @@ Add this to `~/.claude/settings.json` (user settings, not project settings). The
 ```json
 {
   "pluginConfigs": {
-    "model-router-slim@claude-mods": {
+    "model-router-slim@gambeta-plugins": {
       "options": { "typesafeApiKey": "…", "timeoutMs": 2000 }
     }
   }

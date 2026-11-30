@@ -23,7 +23,7 @@ Forked from `jev-model-router` in [claude-code-templates](https://github.com/dav
 ## Install
 
 ```sh
-git clone https://github.com/GambetaClub/model-router .claude/skills/model-router
+git clone https://github.com/GambetaClub/claude-plugins .claude/skills/claude-plugins
 ```
 
 You need Claude Code 2.1.287 or newer. On an older version, start it with `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1 claude`. Accept the trust prompt the first time you open the project.
