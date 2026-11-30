@@ -1,43 +1,52 @@
-# Claude mods
+# Claude plugins
 
-Three small [Claude Code](https://code.claude.com) mods that make the session cheaper to run and easier to read. Install them one by one; each works alone.
+Four small [Claude Code](https://code.claude.com) plugins that make the session cheaper to run and easier to read. Each works alone.
 
-| Mod | What it does |
+| Plugin | What it does |
 |---|---|
 | [`model-router-slim`](#model-router-slim) | Picks the model and reasoning effort for every prompt with TypeSafe's Jev |
 | [`usage-mode`](#usage-mode) | Shows the context window and the 5-hour and weekly limits as bars under the prompt |
 | [`cache-tax-slim`](#cache-tax-slim) | Keeps the one-hour prompt cache warm, warns before a cold send, and draws a status band above the prompt |
+| [`lunch-warm`](#lunch-warm) | Turns on `/keepwarm` until midnight Amsterdam once a day (needs `cache-tax-slim`) |
 
 ## Install
 
 You need Claude Code 2.1.287 or newer. On an older version, start it with `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1 claude`.
 
-At the prompt of a Claude Code session, one line per mod:
+1. Add the marketplace:
 
-```
-/plugin install model-router-slim --marketplace GambetaClub/claude-plugins
-/plugin install usage-mode --marketplace GambetaClub/claude-plugins
-/plugin install cache-tax-slim --marketplace GambetaClub/claude-plugins
-```
+   ```
+   /plugin marketplace add GambetaClub/claude-plugins
+   ```
 
-From a shell, all three at once:
+2. Install the plugins you want:
+
+   ```
+   /plugin install model-router-slim@gambeta-plugins
+   /plugin install usage-mode@gambeta-plugins
+   /plugin install cache-tax-slim@gambeta-plugins
+   /plugin install lunch-warm@gambeta-plugins
+   ```
+
+3. Run `/reload-plugins`.
+
+Or all at once from a shell:
 
 ```sh
-for m in model-router-slim usage-mode cache-tax-slim; do
-  claude plugin install $m --marketplace GambetaClub/claude-plugins
+claude plugin marketplace add GambetaClub/claude-plugins
+for p in model-router-slim usage-mode cache-tax-slim lunch-warm; do
+  claude plugin install "$p@gambeta-plugins"
 done
 ```
 
-The first install asks you to add the marketplace (`y`), then for a scope. After that, `/reload-plugins` picks up updates.
+To update later: `/plugin marketplace update gambeta-plugins`, then `/reload-plugins`.
 
-To run a mod straight from a clone, point Claude Code at its folder:
+To run a plugin straight from a clone, point Claude Code at its folder:
 
 ```sh
 git clone https://github.com/GambetaClub/claude-plugins
 claude --plugin-dir ./claude-plugins/mods/usage-mode
 ```
-
-`model-router-slim` is the repo root, so for it use `--plugin-dir ./claude-plugins`.
 
 ## What you'll see
 
@@ -149,14 +158,18 @@ Slimmed from cache-tax by Karan Bansal, MIT: his `LICENSE` is kept in `mods/cach
 
 If the original hook form (`cache-tax@claude-code-hooks`) is also installed, a cold send is guarded twice. Uninstall one, or set `/cache-tax guard warn` here.
 
+## lunch-warm
+
+Once a day, the first session that opens arms `/keepwarm` until midnight Amsterdam time, so the cache stays warm through lunch and meetings. Needs `cache-tax-slim`, which owns `/keepwarm`.
+
 ## Layout
 
 ```
-.claude-plugin/marketplace.json   the marketplace: lists the three mods
-.claude-plugin/plugin.json        model-router-slim (this folder is the mod)
-hooks/  eval/  tests/  types/     model-router-slim
+.claude-plugin/marketplace.json   the marketplace (gambeta-plugins): lists the four plugins
+mods/model-router-slim/           model-router-slim
 mods/usage-mode/                  usage-mode
 mods/cache-tax-slim/              cache-tax-slim
+mods/lunch-warm/                  lunch-warm
 ```
 
 MIT licensed.
