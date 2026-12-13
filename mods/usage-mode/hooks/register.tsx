@@ -10,6 +10,7 @@ type Cell = {
   label: string
   percent: number
   categories?: ContextCategory[]
+  elapsed?: number
 }
 
 function heatOf(percent: number) {
@@ -27,6 +28,18 @@ function timeLeft(resetsAt: string | undefined, now: number) {
   return `${(ms / 86400000).toFixed(1)}d`
 }
 
+const WINDOW_MS: Record<string, number> = {
+  five_hour: 5 * 3600000,
+  seven_day: 7 * 86400000,
+}
+
+function elapsedOf(limit: SessionRateLimit, now: number) {
+  const windowMs = WINDOW_MS[limit.kind]
+  const ms = limit.resetsAt ? Date.parse(limit.resetsAt) - now : NaN
+  if (!windowMs || !Number.isFinite(ms)) return undefined
+  return Math.min(1, Math.max(0, 1 - ms / windowMs))
+}
+
 const LABELS: Record<string, string> = {
   five_hour: '5h',
   seven_day: 'week',
@@ -42,7 +55,7 @@ function segmentsOf(categories: ContextCategory[], width: number) {
 }
 
 async function readCells($: EngineInterface): Promise<Cell[]> {
-  const now = $.clock.now()
+  const now = await $.clock.now()
   const { context, rateLimits } = await $.session.usage({ breakdown: 'summary' })
   const cells: Cell[] = []
 
@@ -59,6 +72,7 @@ async function readCells($: EngineInterface): Promise<Cell[]> {
     cells.push({
       label: timeLeft(limit.resetsAt, now) ?? LABELS[limit.kind],
       percent: Math.min(100, Math.max(0, limit.percentUsed)),
+      elapsed: elapsedOf(limit, now),
     })
   }
   return cells
@@ -82,7 +96,11 @@ export function register(on: On) {
 
   on('session.compact', async ($, e, next) => {
     const result = await next(e)
-    cells = await readCells($)
+    if (e.agentId || e.trigger === 'precompute' || result.skip !== undefined || result.tokensAfter === undefined) return result
+    // The engine has no context percent until the next reply, so draw it from the compaction's own count.
+    const { window } = (await $.session.usage()).context
+    const ctx = { label: 'ctx', percent: Math.min(100, (result.tokensAfter / window) * 100) }
+    cells = [ctx, ...cells.filter(c => c.label !== 'ctx')]
     $.ui.invalidate('ui.render')
     return result
   })
@@ -109,18 +127,13 @@ export function register(on: On) {
                 color: cell.categories![k].color,
                 isDim: cell.categories![k].kind !== 'used',
               }))
-            : [
-                {
-                  text: '━'.repeat(Math.round((cell.percent / 100) * LIMIT_WIDTH)),
-                  color: heat,
-                  isDim: false,
-                },
-                {
-                  text: '─'.repeat(LIMIT_WIDTH - Math.round((cell.percent / 100) * LIMIT_WIDTH)),
-                  color: undefined,
-                  isDim: true,
-                },
-              ]
+            : Array.from({ length: LIMIT_WIDTH }, (_, k) => {
+                const filled = k < Math.round((cell.percent / 100) * LIMIT_WIDTH)
+                if (cell.elapsed !== undefined && k === Math.min(LIMIT_WIDTH - 1, Math.floor(cell.elapsed * LIMIT_WIDTH))) {
+                  return { text: '│', color: undefined, isDim: false }
+                }
+                return { text: filled ? '━' : '─', color: filled ? heat : undefined, isDim: !filled }
+              })
           return (
             <Box>
               <Text dimColor>{`${i > 0 ? ' · ' : ''}${cell.label} `}</Text>

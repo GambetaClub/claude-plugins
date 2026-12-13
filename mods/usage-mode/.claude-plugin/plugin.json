@@ -1,6 +1,6 @@
 {
   "name": "usage-mode",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Context window, 5-hour limit and weekly limit as dim labels in the prompt footer.",
   "repository": "https://github.com/GambetaClub/claude-plugins",
   "author": {
