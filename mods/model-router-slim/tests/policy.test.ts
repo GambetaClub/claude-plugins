@@ -391,11 +391,11 @@ test('a classification that never answered says that, not nothing', () => {
 
 test('the status line names the model and effort the turn runs on', () => {
   const decision = readDecision(gatewayAnswer('fast', { fast: 0.87 }))
-  const opus = { model: 'claude-opus-5-5', effort: 'medium' }
+  const opus = { model: 'claude-opus-5-6', effort: 'medium' }
   expect(describeStatus(decision, { model: 'claude-haiku-5-5', effort: 'low' }, opus)).toBe(
     'Haiku 5.5 · low effort · fast 87%',
   )
-  expect(describeStatus(decision, null, opus)).toBe('Opus 5.5 · medium effort · fast 87%')
+  expect(describeStatus(decision, null, opus)).toBe('Opus 5.6 · medium effort · fast 87%')
   expect(describeStatus(null, null, { model: 'claude-haiku-4-5-20251001' })).toBe('Haiku 4.5 · no answer')
 })
 
@@ -403,8 +403,8 @@ test('the status line names the model and effort the turn runs on', () => {
 // become an id there; the engine refuses "haiku" on a request.
 test('a family alias resolves to a full id for the main loop', () => {
   expect(requestModelId('haiku')).toBe('claude-haiku-5-5')
-  expect(requestModelId('Sonnet')).toBe('claude-sonnet-5-5')
-  expect(requestModelId('opus')).toBe('claude-opus-5-5')
+  expect(requestModelId('Sonnet')).toBe('claude-sonnet-5-6')
+  expect(requestModelId('opus')).toBe('claude-opus-5-6')
 })
 
 test('a full id or an unknown name is passed through unchanged', () => {

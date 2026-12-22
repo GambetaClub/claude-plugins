@@ -51,7 +51,7 @@ claude --plugin-dir ./claude-plugins/mods/usage-mode
 ## What you'll see
 
 ```
-router on · sonnet 5.5 · medium     cache warm     main [-]      <- cache-tax-slim band
+router on · sonnet 5.6 · medium     cache warm     main [-]      <- cache-tax-slim band
 ctx ━━━━━━────  9% · 5h ━━──── 18% · week ━━━━━━━━ 80%          <- usage-mode
 ```
 
@@ -66,9 +66,9 @@ Forked from `jev-model-router` in [claude-code-templates](https://github.com/dav
 | Tier | Model | For |
 |---|---|---|
 | `fast` | Haiku 5.5 | Very easy scanning: list files, one search, read a file, fetch a page |
-| `balanced` | Sonnet 5.5 | Scanning across files, browsing, summarizing, very easy edits |
-| `deep` | Opus 5.5 | The rest: features, debugging, refactors, review, orchestration |
-| `superDeep` | Fable 5.1 | Security, anything that could lose data, production migrations |
+| `balanced` | Sonnet 5.6 | Scanning across files, browsing, summarizing, very easy edits |
+| `deep` | Opus 5.6 | The rest: features, debugging, refactors, review, orchestration |
+| `superDeep` | Fable 5.2 | Security, anything that could lose data, production migrations |
 
 - It sets the effort for each prompt and each subagent: Haiku `low`, Sonnet and Opus `low` when easy and `medium` otherwise, Fable `medium`. Never `high`.
 - It picks the main model on the first turn and keeps it until `/clear` or a compaction. Switching models mid-chat would throw away the prompt cache.

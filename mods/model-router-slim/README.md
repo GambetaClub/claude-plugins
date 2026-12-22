@@ -9,8 +9,8 @@ Forked from `jev-model-router` in [claude-code-templates](https://github.com/dav
 | Tier | Model | For |
 |---|---|---|
 | `fast` | Haiku 5.5 | One lookup, or summarize / classify a short text |
-| `balanced` | Sonnet 5.5 | Well-scoped work ("done" fits in one sentence, e.g. a bug with a clear repro), scanning |
-| `deep` | Opus 5.5 | The default: multi-layer features, debugging, refactors, review, orchestration |
+| `balanced` | Sonnet 5.6 | Well-scoped work ("done" fits in one sentence, e.g. a bug with a clear repro), scanning |
+| `deep` | Opus 5.6 | The default: multi-layer features, debugging, refactors, review, orchestration |
 | `superDeep` | Fable 5.2 | Ambitious open-ended work (new architecture, framework migration), security, data loss, destructive migrations (additive ones go to `deep`) |
 
 - The tiers, their models and their effort live in `hooks/criteria.ts`. Skills that spawn agents read the same file, so edit it there and nowhere else.
