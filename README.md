@@ -1,6 +1,31 @@
+<div align="center">
+
 # Claude plugins
 
-Four small [Claude Code](https://code.claude.com) plugins that make the session cheaper to run and easier to read. Each works alone.
+**Four small Claude Code plugins that make a session cheaper to run and easier to read.**
+
+<p><a href="#install"><img src="https://img.shields.io/badge/install-%2Fplugin_marketplace_add-d97757-2b6cb0" alt="Install from the plugin marketplace"></a></p>
+
+<p>
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#plugins">Plugins</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#what-youll-see">What you'll see</a> ·
+  <a href="#privacy">Privacy</a> ·
+  <a href="#credits">Credits</a>
+</p>
+
+</div>
+
+Built on [Claude Code](https://code.claude.com). Each plugin works alone. `model-router-slim` is forked from [claude-code-templates](https://github.com/davila7/claude-code-templates); `cache-tax-slim` is slimmed from cache-tax by Karan Bansal (MIT).
+
+## How it works
+
+1. Add the `gambeta-plugins` marketplace to Claude Code.
+2. Install the plugins you want.
+3. Reload. They hook into the session: routing each prompt, drawing limit bars and keeping the prompt cache warm.
+
+## Plugins
 
 | Plugin | What it does |
 |---|---|
@@ -163,6 +188,18 @@ If the original hook form (`cache-tax@claude-code-hooks`) is also installed, a c
 
 Once a day, the first session that opens arms `/keepwarm` until midnight Amsterdam time, so the cache stays warm through lunch and meetings. Needs `cache-tax-slim`, which owns `/keepwarm`.
 
+## Privacy
+
+- `model-router-slim` sends prompts to TypeSafe or Vercel when you set a key. Details in [its privacy section](#model-router-slim).
+- `usage-mode` makes no network calls.
+- `cache-tax-slim` warms the cache with model requests to your own session.
+
+## Credits
+
+- `jev-model-router` from [claude-code-templates](https://github.com/davila7/claude-code-templates).
+- cache-tax by Karan Bansal, MIT: see [`mods/cache-tax-slim/LICENSE`](mods/cache-tax-slim/LICENSE).
+- [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) by TypeSafe.
+
 ## Layout
 
 ```
@@ -173,4 +210,4 @@ mods/cache-tax-slim/              cache-tax-slim
 mods/lunch-warm/                  lunch-warm
 ```
 
-MIT licensed.
+MIT licensed, see [LICENSE](LICENSE).
