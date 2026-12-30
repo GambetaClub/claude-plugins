@@ -9,6 +9,7 @@ const MIN_PING_MS = 60 * 1000
 const AUTO_WARM_MS = 3 * 60 * 60 * 1000
 const DEFAULT_WINDOW_MS = 6 * 60 * 60 * 1000
 const BIG_TOKENS = 50000
+const BOARD_WAKE = 'New message for you on the agent board, thread #'
 const PING_PROMPT = 'Reply with the single word: warm'
 const KEY_DEADLINE = 'deadline'
 const KEY_EVERY = 'every'
@@ -472,7 +473,8 @@ export const register: Register = on => {
     if (typeof e.text !== 'string' || e.text.trimStart().startsWith('/')) return next(e)
     const now = await $.clock.now()
     if (!isCold(s, now) || s.ctx < BIG_TOKENS) return next(e)
-    if (s.guard === 'warn' || !s.hasBand) {
+    const fromBoard = e.origin.kind === 'task-notification' && e.text.includes(BOARD_WAKE)
+    if (fromBoard || s.guard === 'warn' || !s.hasBand) {
       log($, s, `${guardText(s, now)} Sending anyway; keepwarm will hold the cache for ${fmtDuration(AUTO_WARM_MS)} once it lands.`)
       s.coldWritePending = true
       return next(e)

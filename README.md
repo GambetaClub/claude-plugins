@@ -178,7 +178,7 @@ The percentage is green under 60%, yellow from 60%, and red and bold from 85%. T
 Anthropic's prompt cache lives one hour. Step away for longer and the next message re-reads and re-writes the whole conversation at full price. This mod keeps that from surprising you.
 
 - **Keep warm.** `/keepwarm` sends a tiny ping before the cache expires, for 6 hours by default. `/keepwarm 90m` sets a window, `/keepwarm always` never stops, `/keepwarm off` stops, `/keepwarm status` shows where it is. Warming uses model requests and costs tokens: read the price it shows before you leave it on.
-- **Cold-send guard.** When the cache has gone cold and the conversation is large, the first send is dropped once with the estimated rewrite price; send again to go ahead. `/cache-tax guard warn` only shows the price instead, `/cache-tax guard refuse` goes back to stopping once.
+- **Cold-send guard.** When the cache has gone cold and the conversation is large, the first send is dropped once with the estimated rewrite price; send again to go ahead. `/cache-tax guard warn` only shows the price instead, `/cache-tax guard refuse` goes back to stopping once. Messages from the agent board always go through with the price shown, because nobody is there to send them again.
 - **Status.** `/cache-tax` prints the cache state, the cold price and this session's cold writes.
 - **Band above the prompt.** Shows the cache state (`cache warm`), the git worktree (`main`, or the worktree name), and the router's model and effort when `model-router-slim` is installed.
 
